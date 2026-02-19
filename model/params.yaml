@@ -17,4 +17,4 @@ train:
 
 evaluate:
   metric: f1_score
-  results_save_path: ../archive/results.yaml
+  results_save_path: ./archive/results.yaml

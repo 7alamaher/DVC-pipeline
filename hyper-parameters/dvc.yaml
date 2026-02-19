@@ -30,7 +30,8 @@ stages:
       - ../archive/model.joblib
 
   evaluate:
-    cmd: powershell -Command "cd ..\model; python evaluate.py"
+    cmd: powershell -Command "cd ..; python model/evaluate.py"
+
     deps:
       - ../model/evaluate.py
       - ../archive/model.joblib
