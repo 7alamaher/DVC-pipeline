@@ -1,36 +1,40 @@
 stages:
   prepare:
-    cmd: python ../prepare_data.py
+    cmd: powershell -Command "cd ..; python prepare_data.py"
     deps:
       - ../prepare_data.py
       - ../archive/imdb-dataset.csv
+      - ../model/params.yaml
     outs:
       - ../archive/train.csv
       - ../archive/test.csv
 
   featurize:
-    cmd: python ../make_features.py
+    cmd: powershell -Command "cd ..; python make_features.py"
     deps:
       - ../make_features.py
       - ../archive/train.csv
       - ../archive/test.csv
+      - ../model/params.yaml
     outs:
       - ../archive/train.joblib
       - ../archive/test.joblib
 
   train:
-    cmd: python ../features/train.py
+    cmd: powershell -Command "cd ..; python features/train.py"
     deps:
       - ../features/train.py
       - ../archive/train.joblib
+      - ../model/params.yaml
     outs:
       - ../archive/model.joblib
 
   evaluate:
-    cmd: python ../model/evaluate.py
+    cmd: powershell -Command "cd ..; python model/evaluate.py"
     deps:
       - ../model/evaluate.py
       - ../archive/model.joblib
       - ../archive/test.joblib
+      - ../model/params.yaml
     outs:
       - ../archive/results.yaml
