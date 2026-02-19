@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: powershell -Command "cd ..; python prepare_data.py"
+    deps:
+    - path: ../archive/imdb-dataset.csv
+      hash: md5
+      md5: 308443a50e5c993e7b8a1cdb95750026
+      size: 66212309
+    - path: ../model/params.yaml
+      hash: md5
+      md5: f6892188d06455f9f7bf9261e51631ee
+      size: 481
+    - path: ../prepare_data.py
+      hash: md5
+      md5: f60a14a58c89a20d850ee36fc875ea2b
+      size: 742
+    outs:
+    - path: ../archive/test.csv
+      hash: md5
+      md5: 90a4dc6b916dbef41d372e931378cddd
+      size: 19848031
+    - path: ../archive/train.csv
+      hash: md5
+      md5: 901990d46f51767548b81e1cc4dafe0c
+      size: 46514309
+  featurize:
+    cmd: powershell -Command "cd ..; python make_features.py"
+    deps:
+    - path: ../archive/test.csv
+      hash: md5
+      md5: 90a4dc6b916dbef41d372e931378cddd
+      size: 19848031
+    - path: ../archive/train.csv
+      hash: md5
+      md5: 901990d46f51767548b81e1cc4dafe0c
+      size: 46514309
+    - path: ../make_features.py
+      hash: md5
+      md5: 5909fbadcef3b16fc07155c2dcfd5732
+      size: 921
+    - path: ../model/params.yaml
+      hash: md5
+      md5: f6892188d06455f9f7bf9261e51631ee
+      size: 481
+    outs:
+    - path: ../archive/test.joblib
+      hash: md5
+      md5: ee3132e09876a350f740eebf150e4b05
+      size: 15817251
+    - path: ../archive/train.joblib
+      hash: md5
+      md5: f3f8e9cb0dbe1de2fdb3ebd666f450cb
+      size: 37416227
+  train:
+    cmd: powershell -Command "cd ..; python features/train.py"
+    deps:
+    - path: ../archive/train.joblib
+      hash: md5
+      md5: f3f8e9cb0dbe1de2fdb3ebd666f450cb
+      size: 37416227
+    - path: ../features/train.py
+      hash: md5
+      md5: e9a7dd29fd2b2d55124eb6de6553bf9c
+      size: 632
+    - path: ../model/params.yaml
+      hash: md5
+      md5: f6892188d06455f9f7bf9261e51631ee
+      size: 481
+    outs:
+    - path: ../archive/model.joblib
+      hash: md5
+      md5: e3078e867598addb477272d7dca21e14
+      size: 704319
+  evaluate:
+    cmd: powershell -Command "cd ..; python model/evaluate.py"
+    deps:
+    - path: ../archive/model.joblib
+      hash: md5
+      md5: e3078e867598addb477272d7dca21e14
+      size: 704319
+    - path: ../archive/test.joblib
+      hash: md5
+      md5: ee3132e09876a350f740eebf150e4b05
+      size: 15817251
+    - path: ../model/evaluate.py
+      hash: md5
+      md5: f5e0a911450dbec92da6283738dd727a
+      size: 828
+    - path: ../model/params.yaml
+      hash: md5
+      md5: f6892188d06455f9f7bf9261e51631ee
+      size: 481
+    outs:
+    - path: ../archive/results.yaml
+      hash: md5
+      md5: 4f7fadb08772fa2f4bf1a093099b096c
+      size: 30
