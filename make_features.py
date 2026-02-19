@@ -25,5 +25,5 @@ def make_features(config):
 
 
 if __name__ == "__main__":
-    cfg = OmegaConf.load("./params.yaml")
+    cfg = OmegaConf.load("./model/params.yaml")
     make_features(cfg)
